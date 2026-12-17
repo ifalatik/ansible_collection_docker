@@ -66,32 +66,24 @@ services:
 {% if current_service.ulimits is defined and current_service.ulimits is not none %}
 {% if current_service.ulimits is mapping %}
     ulimits:
-{% if current_service.ulimits.nproc is defined and current_service.ulimits.nproc is not none %}
-{% if current_service.ulimits.nproc is mapping %}
-      nproc:
-{% if current_service.ulimits.nproc.soft is defined and current_service.ulimits.nproc.soft is not none %}
-        soft: {{ current_service.ulimits.nproc.soft }}
+{# nproc and nofile first to keep the previously rendered order stable #}
+{% for limit_name in (['nproc', 'nofile'] | select('in', current_service.ulimits) | list)
+                     + (current_service.ulimits | reject('in', ['nproc', 'nofile']) | list) %}
+{% set limit = current_service.ulimits[ limit_name ] %}
+{% if limit is not none %}
+{% if limit is mapping %}
+      {{ limit_name }}:
+{% if limit.soft is defined and limit.soft is not none %}
+        soft: {{ limit.soft }}
 {% endif %}
-{% if current_service.ulimits.nproc.hard is defined and current_service.ulimits.nproc.hard is not none %}
-        hard: {{ current_service.ulimits.nproc.hard }}
-{% endif %}
-{% else %}
-      nproc: {{ current_service.ulimits.nproc }}
-{% endif %}
-{% endif %}
-{% if current_service.ulimits.nofile is defined and current_service.ulimits.nofile is not none %}
-{% if current_service.ulimits.nofile is mapping %}
-      nofile:
-{% if current_service.ulimits.nofile.soft is defined and current_service.ulimits.nofile.soft is not none %}
-        soft: {{ current_service.ulimits.nofile.soft }}
-{% endif %}
-{% if current_service.ulimits.nofile.hard is defined and current_service.ulimits.nofile.hard is not none %}
-        hard: {{ current_service.ulimits.nofile.hard }}
+{% if limit.hard is defined and limit.hard is not none %}
+        hard: {{ limit.hard }}
 {% endif %}
 {% else %}
-      nofile: {{ current_service.ulimits.nofile }}
+      {{ limit_name }}: {{ limit }}
 {% endif %}
 {% endif %}
+{% endfor %}
 {% else %}
     ulimits: {{ current_service.ulimits }}
 {% endif %}

@@ -43,6 +43,14 @@ attributes_project:
         interval: "10s"
         start_period: "30s"
         start_interval: "1s"
+      ulimits:
+        memlock:
+          soft: 65536
+          hard: 65536
+        nofile:
+          soft: 20000
+          hard: 40000
+        core: 0
     attributes_render_only:
       image: "nginx:alpine"
       scale: 0
