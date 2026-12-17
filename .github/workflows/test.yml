@@ -32,17 +32,24 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # maintained ansible-core releases with their supported controller python versions
+        # https://docs.ansible.com/ansible/latest/reference_appendices/release_and_maintenance.html
         ansible-version:
-          - stable-2.18
-          - stable-2.19
           - stable-2.20
+          - stable-2.21
+          - stable-2.22
         python-version:
-          - "3.11"
           - "3.12"
           - "3.13"
+          - "3.14"
+          - "3.15"
         exclude:
           - ansible-version: stable-2.20
-            python-version: "3.11"
+            python-version: "3.15"
+          - ansible-version: stable-2.21
+            python-version: "3.15"
+          - ansible-version: stable-2.22
+            python-version: "3.12"
 
     name: "py${{ matrix.python-version }} / ${{ matrix.ansible-version }}"
     steps:
@@ -54,7 +61,7 @@ jobs:
           fetch-depth: "0"
 
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
 
@@ -111,9 +118,9 @@ jobs:
 
       - name: Upload logs
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
-          name: logs
+          name: logs-py${{ matrix.python-version }}-${{ matrix.ansible-version }}
           path: /home/runner/test_logs/
   sanity:
     uses: ansible-network/github_actions/.github/workflows/sanity.yml@main
@@ -121,12 +128,14 @@ jobs:
   all_green:
     if: ${{ always() && (github.event_name != 'schedule') }}
     needs:
+      - ansible-lint
       - integration
       - sanity
     runs-on: ubuntu-latest
     steps:
       - run: >-
           python -c "assert set([
+          '${{ needs.ansible-lint.result }}',
           '${{ needs.integration.result }}',
           '${{ needs.sanity.result }}'
           ]) == {'success'}"

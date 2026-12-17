@@ -19,6 +19,7 @@
 - fix: raise `requires_ansible` to `>=2.17.0`; the role uses the pip `break_system_packages` option added in ansible-core 2.17
 - chore: drop unused `ansible.posix` dependency (only the molecule tests need it); add `ansible.utils` to `collections/requirements.yml` for linting
 - ci: modernize release workflow (current actions, `$GITHUB_OUTPUT` instead of the removed `::set-output`, `softprops/action-gh-release` instead of the archived create/upload-release actions, Galaxy API key passed via env); pin ansible-lint action and install its requirements through the action
+- ci: test against maintained ansible-core 2.20, 2.21, 2.22 with their supported Python versions (3.12–3.15); unique log artifact names per matrix job; `all_green` now also requires ansible-lint
 
 # v3.7.0
 
