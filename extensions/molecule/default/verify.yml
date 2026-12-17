@@ -3,7 +3,7 @@
 - name: Verify
   hosts: all
   tasks:
-    - name: Assert container is running and healthy
+    - name: Assert single project container is running and healthy
       community.docker.docker_compose_v2:
         project_src: "/opt/single/nginx"
         services:
@@ -12,11 +12,11 @@
         wait: true
         wait_timeout: 35
       register: result
-      failed_when: result.changed
+      failed_when: result is failed or result is changed
 
-    - name: Assert containers are running and healthy
+    - name: Assert multiple-projects nginx containers are running and healthy
       community.docker.docker_compose_v2:
-        project_src: "/opt/multiple/nginx"
+        project_src: "/opt/multiple/nginx_multiple"
         services:
           - "nginx1"
           - "nginx2"
@@ -24,8 +24,8 @@
         wait: true
         wait_timeout: 35
       register: result
-      failed_when: result.changed
-    - name: Assert containers are running and healthy
+      failed_when: result is failed or result is changed
+    - name: Assert multiple-projects redis container is running and healthy
       community.docker.docker_compose_v2:
         project_src: "/opt/multiple/redis"
         services:
@@ -34,7 +34,7 @@
         wait: true
         wait_timeout: 35
       register: result
-      failed_when: result.changed
+      failed_when: result is failed or result is changed
 
     - name: Get content of docker-compose.yml for redis
       ansible.builtin.slurp:
@@ -65,16 +65,16 @@
         that:
           - "(redis_host_override.content | b64decode | trim) == 'host file wins'"
 
-    - name: Assert containers are running and healthy
+    - name: Assert networking container is running and healthy
       community.docker.docker_compose_v2:
-        project_src: "/opt/networking/nginx"
+        project_src: "/opt/networking/nginx_networking"
         services:
           - "nginx_networking"
         state: "present"
         wait: true
         wait_timeout: 35
       register: result
-      failed_when: result.changed
+      failed_when: result is failed or result is changed
 
     - name: Assert network net1 exists correctly
       community.docker.docker_network:
@@ -103,7 +103,7 @@
           com.dict_label.department: "Finance"
           com.dict_label.label-with-empty-value: ""
       register: result
-      failed_when: result.changed
+      failed_when: result is failed or result is changed
 
     - name: Assert network net2 exists correctly
       community.docker.docker_network:
@@ -114,14 +114,14 @@
           com.list_label.department: "Finance"
           com.list_label.label-with-empty-value: ""
       register: result
-      failed_when: result.changed
+      failed_when: result is failed or result is changed
 
     - name: Assert network custom_network_name exists correctly
       community.docker.docker_network:
         name: "custom_network_name"
         state: "present"
       register: result
-      failed_when: result.changed
+      failed_when: result is failed or result is changed
 
     - name: Get stat for nginx_networking directory
       ansible.builtin.stat:
@@ -174,7 +174,7 @@
         wait: true
         wait_timeout: 35
       register: result
-      failed_when: result.changed
+      failed_when: result is failed or result is changed
 
     - name: Load project definition exercising extended compose attributes
       ansible.builtin.include_vars:
@@ -188,7 +188,7 @@
         wait: true
         wait_timeout: 35
       register: result
-      failed_when: result.changed
+      failed_when: result is failed or result is changed
     - name: Get content of docker-compose.yml for attributes
       ansible.builtin.slurp:
         src: "/opt/attributes/attributes/docker-compose.yml"

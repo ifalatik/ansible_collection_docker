@@ -15,6 +15,13 @@
 - feat: support network keys `enable_ipv4` and `ipam.options` for compose-managed networks
 - fix: render mapping form of list keys (`environment`, `labels`, `sysctls`, `extra_hosts`, ...) with their values; previously only the keys were rendered
 - feat: support service keys `annotations` (list or mapping) and `storage_opt`
+- tests: verify no longer masks module failures (`failed_when: result.changed` replaced the failure condition), fix two checks that pointed at non-existent project directories, make task names unique
+- fix: raise `requires_ansible` to `>=2.17.0`; the role uses the pip `break_system_packages` option added in ansible-core 2.17
+- chore: drop unused `ansible.posix` dependency (only the molecule tests need it); add `ansible.utils` to `collections/requirements.yml` for linting
+- ci: modernize release workflow (current actions, `$GITHUB_OUTPUT` instead of the removed `::set-output`, `softprops/action-gh-release` instead of the archived create/upload-release actions, Galaxy API key passed via env); pin ansible-lint action and install its requirements through the action
+- ci: test against maintained ansible-core 2.20, 2.21, 2.22 with their supported Python versions (3.12–3.15); unique log artifact names per matrix job; `all_green` now also requires ansible-lint
+- tests: run molecule on Ubuntu 22.04 and 24.04 (externally-managed system Python); modernize the test image (keyring instead of `apt-key`, explicit `docker-compose-plugin`, no unused `pip3 install ansible`)
+- ci: skip sanity tests on ansible-core 2.16, which `requires_ansible: >=2.17.0` excludes
 
 # v3.7.0
 

@@ -1,0 +1,6 @@
+---
+# Collections needed only to run the molecule tests (not by the collection itself).
+collections:
+  # used by the molecule docker driver (ansible.posix.synchronize)
+  - name: ansible.posix
+    version: ">=1.4.0"

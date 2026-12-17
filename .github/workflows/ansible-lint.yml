@@ -6,8 +6,8 @@ jobs:
     name: Ansible Lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Install dependecies (collections)
-        run: ansible-galaxy collection install -r collections/requirements.yml
+      - uses: actions/checkout@v7
       - name: Run ansible-lint
-        uses: ansible/ansible-lint@main
+        uses: ansible/ansible-lint@v26.11.1
+        with:
+          requirements_file: collections/requirements.yml

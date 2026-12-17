@@ -32,17 +32,24 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # maintained ansible-core releases with their supported controller python versions
+        # https://docs.ansible.com/ansible/latest/reference_appendices/release_and_maintenance.html
         ansible-version:
-          - stable-2.18
-          - stable-2.19
           - stable-2.20
+          - stable-2.21
+          - stable-2.22
         python-version:
-          - "3.11"
           - "3.12"
           - "3.13"
+          - "3.14"
+          - "3.15"
         exclude:
           - ansible-version: stable-2.20
-            python-version: "3.11"
+            python-version: "3.15"
+          - ansible-version: stable-2.21
+            python-version: "3.15"
+          - ansible-version: stable-2.22
+            python-version: "3.12"
 
     name: "py${{ matrix.python-version }} / ${{ matrix.ansible-version }}"
     steps:
@@ -54,7 +61,7 @@ jobs:
           fetch-depth: "0"
 
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
 
@@ -82,6 +89,10 @@ jobs:
         run: ansible-galaxy collection install ./ifalatik-docker-*.tar.gz --pre -p ~/.ansible/collections --force
         working-directory: ${{ env.source_directory }}
 
+      - name: Install collections needed only by the tests
+        run: ansible-galaxy collection install -r extensions/molecule/requirements.yml -p ~/.ansible/collections
+        working-directory: ${{ env.source_directory }}
+
       - name: Print the ansible version
         run: ansible --version
 
@@ -107,22 +118,53 @@ jobs:
 
       - name: Upload logs
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
-          name: logs
+          name: logs-py${{ matrix.python-version }}-${{ matrix.ansible-version }}
           path: /home/runner/test_logs/
   sanity:
     uses: ansible-network/github_actions/.github/workflows/sanity.yml@main
+    with:
+      # The upstream matrix starts at stable-2.16, but requires_ansible is >=2.17.0 and
+      # ansible-doc fails on the resulting "does not support Ansible version" warning.
+      # Passing matrix_exclude replaces upstream's default excludes, so they are repeated here
+      # (copied from upstream defaults); only the stable-2.16 entries are added.
+      matrix_exclude: >-
+          [
+            { "ansible-version": "devel", "python-version": "3.11" },
+            { "ansible-version": "devel", "python-version": "3.10" },
+            { "ansible-version": "devel", "python-version": "3.12" },
+            { "ansible-version": "stable-2.22", "python-version": "3.12" },
+            { "ansible-version": "stable-2.22", "python-version": "3.11" },
+            { "ansible-version": "stable-2.22", "python-version": "3.10" },
+            { "ansible-version": "stable-2.21", "python-version": "3.11" },
+            { "ansible-version": "stable-2.21", "python-version": "3.10" },
+            { "ansible-version": "stable-2.20", "python-version": "3.11" },
+            { "ansible-version": "stable-2.20", "python-version": "3.10" },
+            { "ansible-version": "stable-2.19", "python-version": "3.14" },
+            { "ansible-version": "stable-2.19", "python-version": "3.10" },
+            { "ansible-version": "stable-2.18", "python-version": "3.14" },
+            { "ansible-version": "stable-2.18", "python-version": "3.10" },
+            { "ansible-version": "stable-2.17", "python-version": "3.14" },
+            { "ansible-version": "stable-2.17", "python-version": "3.13" },
+            { "ansible-version": "stable-2.16", "python-version": "3.10" },
+            { "ansible-version": "stable-2.16", "python-version": "3.11" },
+            { "ansible-version": "stable-2.16", "python-version": "3.12" },
+            { "ansible-version": "stable-2.16", "python-version": "3.13" },
+            { "ansible-version": "stable-2.16", "python-version": "3.14" }
+          ]
 
   all_green:
     if: ${{ always() && (github.event_name != 'schedule') }}
     needs:
+      - ansible-lint
       - integration
       - sanity
     runs-on: ubuntu-latest
     steps:
       - run: >-
           python -c "assert set([
+          '${{ needs.ansible-lint.result }}',
           '${{ needs.integration.result }}',
           '${{ needs.sanity.result }}'
           ]) == {'success'}"
