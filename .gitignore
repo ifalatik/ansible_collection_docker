@@ -5,3 +5,4 @@ tests/output/
 .ansible
 #local builds
 collections/ansible_collections/
+.venv/

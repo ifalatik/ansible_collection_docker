@@ -87,6 +87,22 @@ Currently supported docker-compose keys are:
 - runtime
 - scale
 - restart
+- hostname
+- domainname
+- working_dir
+- read_only
+- tty
+- stdin_open
+- pid
+- ipc
+- uts
+- userns_mode
+- cgroup
+- cgroup_parent
+- isolation
+- mac_address
+- pull_policy
+- attach
 - networks
 - depends_on
 - dns
@@ -103,6 +119,34 @@ Currently supported docker-compose keys are:
 - logging
 - healthcheck
 - ulimits
+- cpus
+- cpu_shares
+- cpu_quota
+- cpu_period
+- cpu_rt_runtime
+- cpu_rt_period
+- cpuset
+- cpu_count
+- cpu_percent
+- mem_reservation
+- mem_swappiness
+- oom_kill_disable
+- oom_score_adj
+- pids_limit
+- shm_size
+- cap_add
+- cap_drop
+- security_opt
+- group_add
+- volumes_from
+- links
+- external_links
+- device_cgroup_rules
+- profiles
+- tmpfs
+- label_file
+- annotations
+- storage_opt
 
 ### files and templates
 

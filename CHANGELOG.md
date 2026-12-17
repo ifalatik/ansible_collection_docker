@@ -1,5 +1,21 @@
 # CHANGELOG
 
+# v3.8.0
+
+## project_deployment
+
+- feat: support service keys `hostname`, `domainname`, `working_dir`, `read_only`, `tty`, `stdin_open`, `pid`, `ipc`, `uts`, `userns_mode`, `cgroup`, `cgroup_parent`, `isolation`, `mac_address`, `pull_policy`, `attach`
+- tests: add molecule project asserting the rendered compose file equals the project definition
+- feat: support service keys `cpus`, `cpu_shares`, `cpu_quota`, `cpu_period`, `cpu_rt_runtime`, `cpu_rt_period`, `cpuset`, `cpu_count`, `cpu_percent`, `mem_reservation`, `mem_swappiness`, `oom_kill_disable`, `oom_score_adj`, `pids_limit`, `shm_size`
+- fix: quote single-value service keys whose string value YAML would read back as another type (e.g. `cpuset: "0"`, `user: "1000"`)
+- feat: support service list keys `cap_add`, `cap_drop`, `security_opt`, `group_add`, `volumes_from`, `links`, `external_links`, `device_cgroup_rules`, `profiles`
+- feat: support service keys `tmpfs` and `label_file` (string or list)
+- feat: support healthcheck `start_interval` and `disable`; `healthcheck.test` is now optional
+- fix: render all `ulimits` keys (e.g. `memlock`, `core`); previously every key except `nproc` and `nofile` was silently dropped
+- feat: support network keys `enable_ipv4` and `ipam.options` for compose-managed networks
+- fix: render mapping form of list keys (`environment`, `labels`, `sysctls`, `extra_hosts`, ...) with their values; previously only the keys were rendered
+- feat: support service keys `annotations` (list or mapping) and `storage_opt`
+
 # v3.7.0
 
 ## project_deployment
