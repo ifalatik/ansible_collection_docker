@@ -98,24 +98,19 @@ services:
 {% endif %}
 {% if current_service.healthcheck is defined and current_service.healthcheck is not none %}
     healthcheck:
+{% if current_service.healthcheck.test is defined and current_service.healthcheck.test is not none %}
 {% if ':' in current_service.healthcheck.test %}
       test: >
         {{ current_service.healthcheck.test }}
 {% else %}
       test: {{ current_service.healthcheck.test }}
 {% endif %}
-{% if current_service.healthcheck.interval is defined and current_service.healthcheck.interval is not none %}
-      interval: {{ current_service.healthcheck.interval }}
 {% endif %}
-{% if current_service.healthcheck.timeout is defined and current_service.healthcheck.timeout is not none %}
-      timeout: {{ current_service.healthcheck.timeout }}
+{% for variable in ['interval', 'timeout', 'retries', 'start_period', 'start_interval', 'disable'] %}
+{% if current_service.healthcheck[ variable ] is defined and current_service.healthcheck[ variable ] is not none %}
+      {{ variable }}: {{ current_service.healthcheck[ variable ] }}
 {% endif %}
-{% if current_service.healthcheck.retries is defined and current_service.healthcheck.retries is not none %}
-      retries: {{ current_service.healthcheck.retries }}
-{% endif %}
-{% if current_service.healthcheck.start_period is defined and current_service.healthcheck.start_period is not none %}
-      start_period: {{ current_service.healthcheck.start_period }}
-{% endif %}
+{% endfor %}
 {% endif %}
 {% if current_service.logging is defined and current_service.logging is not none %}
     logging:

@@ -38,6 +38,11 @@ attributes_project:
         - "/run"
         - "/tmp:size=64m"
       label_file: "./labels.env"
+      healthcheck:
+        test: "wget -q -O /dev/null localhost || exit 1"
+        interval: "10s"
+        start_period: "30s"
+        start_interval: "1s"
     attributes_render_only:
       image: "nginx:alpine"
       scale: 0
@@ -54,6 +59,8 @@ attributes_project:
       tmpfs: "/run"
       label_file:
         - "./labels.env"
+      healthcheck:
+        disable: true
       uts: "host"
       cgroup_parent: "attributes.slice"
       isolation: "default"

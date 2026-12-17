@@ -10,6 +10,7 @@
 - fix: quote single-value service keys whose string value YAML would read back as another type (e.g. `cpuset: "0"`, `user: "1000"`)
 - feat: support service list keys `cap_add`, `cap_drop`, `security_opt`, `group_add`, `volumes_from`, `links`, `external_links`, `device_cgroup_rules`, `profiles`
 - feat: support service keys `tmpfs` and `label_file` (string or list)
+- feat: support healthcheck `start_interval` and `disable`; `healthcheck.test` is now optional
 
 # v3.7.0
 
