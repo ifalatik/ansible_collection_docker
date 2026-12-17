@@ -6,11 +6,15 @@
                                     'mac_address', 'pull_policy', 'attach',
                                     'cpus', 'cpu_shares', 'cpu_quota', 'cpu_period', 'cpu_rt_runtime', 'cpu_rt_period',
                                     'cpuset', 'cpu_count', 'cpu_percent', 'mem_reservation', 'mem_swappiness',
-                                    'oom_kill_disable', 'oom_score_adj', 'pids_limit', 'shm_size'] %}
+                                    'oom_kill_disable', 'oom_score_adj', 'pids_limit', 'shm_size',
+                                    'tmpfs', 'label_file'] %}
 {% set service_list_vars = ['command', 'networks', 'depends_on', 'dns', 'dns_opt', 'dns_search', 'environment', 'env_file',
                             'expose', 'extra_hosts', 'ports', 'devices', 'labels', 'volumes', 'sysctls',
                             'cap_add', 'cap_drop', 'security_opt', 'group_add', 'volumes_from', 'links',
-                            'external_links', 'device_cgroup_rules', 'profiles'] %}
+                            'external_links', 'device_cgroup_rules', 'profiles',
+                            'tmpfs', 'label_file'] %}
+{# keys accepting either a string (rendered as single value) or a list (rendered as list) #}
+{% set service_string_or_list_vars = ['command', 'tmpfs', 'label_file'] %}
 {% set network_single_value_vars = ['driver', 'attachable', 'enable_ipv6', 'external', 'internal', 'name'] %}
 {% if current_project.value.docker_compose_file_version is defined
     or project_deployment_docker_compose_file_version is defined %}
@@ -24,7 +28,7 @@ services:
 {% for variable in service_single_value_vars %}
 {% if current_service[ variable ] is defined
     and current_service[ variable ] is not none
-    and (variable != "command" or current_service[variable] is string) %}
+    and (variable not in service_string_or_list_vars or current_service[variable] is string) %}
 {# quote strings containing ':' and strings YAML would read back as another type (e.g. "0", "yes") #}
 {% if variable != "image" and current_service[ variable ] is string
     and (':' in current_service[ variable ] or (current_service[ variable ] | from_yaml) != current_service[ variable ]) %}
@@ -37,7 +41,7 @@ services:
 {% for variable in service_list_vars %}
 {% if current_service[ variable ] is defined
     and current_service[ variable ] | length > 0
-    and (variable != "command" or current_service[variable] is not string) %}
+    and (variable not in service_string_or_list_vars or current_service[variable] is not string) %}
     {{ variable }}:
 {% if variable == 'depends_on' and current_service[ variable ] is mapping %}
 {% for dependency in current_service[ variable ] %}

@@ -143,6 +143,8 @@ Currently supported docker-compose keys are:
 - external_links
 - device_cgroup_rules
 - profiles
+- tmpfs
+- label_file
 
 ### files and templates
 

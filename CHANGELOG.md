@@ -9,6 +9,7 @@
 - feat: support service keys `cpus`, `cpu_shares`, `cpu_quota`, `cpu_period`, `cpu_rt_runtime`, `cpu_rt_period`, `cpuset`, `cpu_count`, `cpu_percent`, `mem_reservation`, `mem_swappiness`, `oom_kill_disable`, `oom_score_adj`, `pids_limit`, `shm_size`
 - fix: quote single-value service keys whose string value YAML would read back as another type (e.g. `cpuset: "0"`, `user: "1000"`)
 - feat: support service list keys `cap_add`, `cap_drop`, `security_opt`, `group_add`, `volumes_from`, `links`, `external_links`, `device_cgroup_rules`, `profiles`
+- feat: support service keys `tmpfs` and `label_file` (string or list)
 
 # v3.7.0
 
