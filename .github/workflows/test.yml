@@ -124,6 +124,35 @@ jobs:
           path: /home/runner/test_logs/
   sanity:
     uses: ansible-network/github_actions/.github/workflows/sanity.yml@main
+    with:
+      # The upstream matrix starts at stable-2.16, but requires_ansible is >=2.17.0 and
+      # ansible-doc fails on the resulting "does not support Ansible version" warning.
+      # Passing matrix_exclude replaces upstream's default excludes, so they are repeated here
+      # (copied from upstream defaults); only the stable-2.16 entries are added.
+      matrix_exclude: >-
+          [
+            { "ansible-version": "devel", "python-version": "3.11" },
+            { "ansible-version": "devel", "python-version": "3.10" },
+            { "ansible-version": "devel", "python-version": "3.12" },
+            { "ansible-version": "stable-2.22", "python-version": "3.12" },
+            { "ansible-version": "stable-2.22", "python-version": "3.11" },
+            { "ansible-version": "stable-2.22", "python-version": "3.10" },
+            { "ansible-version": "stable-2.21", "python-version": "3.11" },
+            { "ansible-version": "stable-2.21", "python-version": "3.10" },
+            { "ansible-version": "stable-2.20", "python-version": "3.11" },
+            { "ansible-version": "stable-2.20", "python-version": "3.10" },
+            { "ansible-version": "stable-2.19", "python-version": "3.14" },
+            { "ansible-version": "stable-2.19", "python-version": "3.10" },
+            { "ansible-version": "stable-2.18", "python-version": "3.14" },
+            { "ansible-version": "stable-2.18", "python-version": "3.10" },
+            { "ansible-version": "stable-2.17", "python-version": "3.14" },
+            { "ansible-version": "stable-2.17", "python-version": "3.13" },
+            { "ansible-version": "stable-2.16", "python-version": "3.10" },
+            { "ansible-version": "stable-2.16", "python-version": "3.11" },
+            { "ansible-version": "stable-2.16", "python-version": "3.12" },
+            { "ansible-version": "stable-2.16", "python-version": "3.13" },
+            { "ansible-version": "stable-2.16", "python-version": "3.14" }
+          ]
 
   all_green:
     if: ${{ always() && (github.event_name != 'schedule') }}
