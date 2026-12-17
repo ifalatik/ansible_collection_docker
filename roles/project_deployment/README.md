@@ -134,6 +134,15 @@ Currently supported docker-compose keys are:
 - oom_score_adj
 - pids_limit
 - shm_size
+- cap_add
+- cap_drop
+- security_opt
+- group_add
+- volumes_from
+- links
+- external_links
+- device_cgroup_rules
+- profiles
 
 ### files and templates
 
