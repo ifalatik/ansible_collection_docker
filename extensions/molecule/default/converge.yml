@@ -34,7 +34,7 @@
       vars:
         project_deployment_base_path: "/opt/multiple/"
         project_deployment_projects:
-          - nginx_mutliple:
+          - nginx_multiple:
               services:
                 nginx1:
                   image: "nginx:alpine"

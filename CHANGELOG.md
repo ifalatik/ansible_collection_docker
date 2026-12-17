@@ -15,6 +15,7 @@
 - feat: support network keys `enable_ipv4` and `ipam.options` for compose-managed networks
 - fix: render mapping form of list keys (`environment`, `labels`, `sysctls`, `extra_hosts`, ...) with their values; previously only the keys were rendered
 - feat: support service keys `annotations` (list or mapping) and `storage_opt`
+- tests: verify no longer masks module failures (`failed_when: result.changed` replaced the failure condition), fix two checks that pointed at non-existent project directories, make task names unique
 
 # v3.7.0
 
