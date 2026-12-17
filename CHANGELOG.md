@@ -6,6 +6,8 @@
 
 - feat: support service keys `hostname`, `domainname`, `working_dir`, `read_only`, `tty`, `stdin_open`, `pid`, `ipc`, `uts`, `userns_mode`, `cgroup`, `cgroup_parent`, `isolation`, `mac_address`, `pull_policy`, `attach`
 - tests: add molecule project asserting the rendered compose file equals the project definition
+- feat: support service keys `cpus`, `cpu_shares`, `cpu_quota`, `cpu_period`, `cpu_rt_runtime`, `cpu_rt_period`, `cpuset`, `cpu_count`, `cpu_percent`, `mem_reservation`, `mem_swappiness`, `oom_kill_disable`, `oom_score_adj`, `pids_limit`, `shm_size`
+- fix: quote single-value service keys whose string value YAML would read back as another type (e.g. `cpuset: "0"`, `user: "1000"`)
 
 # v3.7.0
 

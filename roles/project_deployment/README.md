@@ -119,6 +119,21 @@ Currently supported docker-compose keys are:
 - logging
 - healthcheck
 - ulimits
+- cpus
+- cpu_shares
+- cpu_quota
+- cpu_period
+- cpu_rt_runtime
+- cpu_rt_period
+- cpuset
+- cpu_count
+- cpu_percent
+- mem_reservation
+- mem_swappiness
+- oom_kill_disable
+- oom_score_adj
+- pids_limit
+- shm_size
 
 ### files and templates
 
