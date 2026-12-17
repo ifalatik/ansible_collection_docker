@@ -1,5 +1,12 @@
 # CHANGELOG
 
+# v3.8.0
+
+## project_deployment
+
+- feat: support service keys `hostname`, `domainname`, `working_dir`, `read_only`, `tty`, `stdin_open`, `pid`, `ipc`, `uts`, `userns_mode`, `cgroup`, `cgroup_parent`, `isolation`, `mac_address`, `pull_policy`, `attach`
+- tests: add molecule project asserting the rendered compose file equals the project definition
+
 # v3.7.0
 
 ## project_deployment

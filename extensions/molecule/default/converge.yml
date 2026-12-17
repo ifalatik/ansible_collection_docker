@@ -153,3 +153,15 @@
                     interval: "10s"
                     timeout: "5s"
                     retries: 3
+
+    - name: Load project definition exercising extended compose attributes
+      ansible.builtin.include_vars:
+        file: vars/attributes.yml
+
+    - name: Run Project Deployment with extended compose attributes
+      ansible.builtin.include_role:
+        name: ifalatik.docker.project_deployment
+      vars:
+        project_deployment_base_path: "/opt/attributes/"
+        project_deployment_projects:
+          - attributes: "{{ attributes_project }}"

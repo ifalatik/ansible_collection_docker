@@ -1,0 +1,29 @@
+---
+# Shared between converge.yml and verify.yml:
+# verify asserts that the rendered docker-compose.yml equals this definition.
+# attributes_running is started; attributes_render_only holds host-sensitive keys
+# and is only validated by compose, never started (scale: 0).
+attributes_project:
+  services:
+    attributes_running:
+      image: "nginx:alpine"
+      container_name: "attributes_running"
+      hostname: "attributes-host"
+      domainname: "example.internal"
+      working_dir: "/usr/share/nginx/html"
+      read_only: false
+      tty: true
+      stdin_open: true
+      pid: "host"
+      ipc: "shareable"
+      userns_mode: "host"
+      cgroup: "private"
+      mac_address: "02:42:ac:11:00:99"
+      pull_policy: "missing"
+      attach: false
+    attributes_render_only:
+      image: "nginx:alpine"
+      scale: 0
+      uts: "host"
+      cgroup_parent: "attributes.slice"
+      isolation: "default"

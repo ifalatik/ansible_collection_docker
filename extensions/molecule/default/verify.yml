@@ -175,3 +175,26 @@
         wait_timeout: 35
       register: result
       failed_when: result.changed
+
+    - name: Load project definition exercising extended compose attributes
+      ansible.builtin.include_vars:
+        file: vars/attributes.yml
+    - name: Assert attributes container is running
+      community.docker.docker_compose_v2:
+        project_src: "/opt/attributes/attributes"
+        services:
+          - "attributes_running"
+        state: "present"
+        wait: true
+        wait_timeout: 35
+      register: result
+      failed_when: result.changed
+    - name: Get content of docker-compose.yml for attributes
+      ansible.builtin.slurp:
+        src: "/opt/attributes/attributes/docker-compose.yml"
+      register: attributes_compose
+    - name: Assert rendered services match the project definition
+      ansible.builtin.assert:
+        that:
+          - (attributes_compose.content | b64decode | from_yaml).services == attributes_project.services
+        fail_msg: "{{ attributes_compose.content | b64decode }}"
