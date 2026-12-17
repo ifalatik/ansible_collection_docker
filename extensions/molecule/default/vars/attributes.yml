@@ -23,6 +23,19 @@ attributes_project:
       pull_policy: "missing"
       networks:
         - "attributes_net"
+      environment:
+        PLAIN: "value"
+        NUMERIC_STRING: "0"
+        BOOLEAN_STRING: "true"
+        EMPTY: ""
+      labels:
+        com.example.mapping-label: "yes"
+      sysctls:
+        net.core.somaxconn: 1024
+      extra_hosts:
+        mapped-host: "10.0.0.1"
+      annotations:
+        com.example.annotation: "annotated"
       attach: false
       oom_score_adj: 100
       pids_limit: 200
@@ -71,6 +84,10 @@ attributes_project:
         - "./labels.env"
       healthcheck:
         disable: true
+      annotations:
+        - "com.example.list-annotation=yes"
+      storage_opt:
+        size: "1G"
       uts: "host"
       cgroup_parent: "attributes.slice"
       isolation: "default"

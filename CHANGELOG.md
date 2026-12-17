@@ -13,6 +13,8 @@
 - feat: support healthcheck `start_interval` and `disable`; `healthcheck.test` is now optional
 - fix: render all `ulimits` keys (e.g. `memlock`, `core`); previously every key except `nproc` and `nofile` was silently dropped
 - feat: support network keys `enable_ipv4` and `ipam.options` for compose-managed networks
+- fix: render mapping form of list keys (`environment`, `labels`, `sysctls`, `extra_hosts`, ...) with their values; previously only the keys were rendered
+- feat: support service keys `annotations` (list or mapping) and `storage_opt`
 
 # v3.7.0
 

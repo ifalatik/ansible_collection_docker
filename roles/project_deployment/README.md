@@ -145,6 +145,8 @@ Currently supported docker-compose keys are:
 - profiles
 - tmpfs
 - label_file
+- annotations
+- storage_opt
 
 ### files and templates
 
