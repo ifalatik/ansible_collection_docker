@@ -20,6 +20,7 @@
 - chore: drop unused `ansible.posix` dependency (only the molecule tests need it); add `ansible.utils` to `collections/requirements.yml` for linting
 - ci: modernize release workflow (current actions, `$GITHUB_OUTPUT` instead of the removed `::set-output`, `softprops/action-gh-release` instead of the archived create/upload-release actions, Galaxy API key passed via env); pin ansible-lint action and install its requirements through the action
 - ci: test against maintained ansible-core 2.20, 2.21, 2.22 with their supported Python versions (3.12–3.15); unique log artifact names per matrix job; `all_green` now also requires ansible-lint
+- tests: run molecule on Ubuntu 22.04 and 24.04 (externally-managed system Python); modernize the test image (keyring instead of `apt-key`, explicit `docker-compose-plugin`, no unused `pip3 install ansible`)
 
 # v3.7.0
 

@@ -17,11 +17,13 @@ RUN apt-get update && \
     apt-get clean
 
 # Install Docker
-RUN curl -fsSL https://download.docker.com/linux/ubuntu/gpg | apt-key add - && \
-    add-apt-repository \
-    "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" && \
+RUN install -m 0755 -d /etc/apt/keyrings && \
+    curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc && \
+    . /etc/os-release && \
+    echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu ${VERSION_CODENAME} stable" \
+      > /etc/apt/sources.list.d/docker.list && \
     apt-get update && \
-    apt-get install -y docker-ce docker-ce-cli containerd.io && \
+    apt-get install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin && \
     apt-get clean
 
 # Create Ansible user and allow passwordless sudo
@@ -36,9 +38,6 @@ RUN usermod -aG docker ansible
 RUN mkdir /home/ansible/.ssh && \
     chmod 700 /home/ansible/.ssh && \
     chown -R ansible:ansible /home/ansible/.ssh
-
-# Install Ansible
-RUN pip3 install ansible
 
 # Ensure Docker works
 RUN docker --version

@@ -4,9 +4,15 @@ driver:
   name: docker
 
 platforms:
-  - name: ubuntu
+  - name: ubuntu2204
     dockerfile: ubuntu/Dockerfile.j2
     image: ubuntu:22.04
+    pre_build_image: false
+    privileged: true
+  # first release with an externally-managed system python (PEP 668)
+  - name: ubuntu2404
+    dockerfile: ubuntu/Dockerfile.j2
+    image: ubuntu:24.04
     pre_build_image: false
     privileged: true
 
