@@ -15,7 +15,7 @@
                             'tmpfs', 'label_file'] %}
 {# keys accepting either a string (rendered as single value) or a list (rendered as list) #}
 {% set service_string_or_list_vars = ['command', 'tmpfs', 'label_file'] %}
-{% set network_single_value_vars = ['driver', 'attachable', 'enable_ipv6', 'external', 'internal', 'name'] %}
+{% set network_single_value_vars = ['driver', 'attachable', 'enable_ipv4', 'enable_ipv6', 'external', 'internal', 'name'] %}
 {% if current_project.value.docker_compose_file_version is defined
     or project_deployment_docker_compose_file_version is defined %}
 version: '{{ current_project.value.docker_compose_file_version if current_project.value.docker_compose_file_version is defined
@@ -152,6 +152,12 @@ networks:
             {{ key }}: {{ value }}
 {% endfor %}
 {% endif %}
+{% endfor %}
+{% endif %}
+{% if network[ 'ipam' ]['options'] is defined and network[ 'ipam' ]['options'] is not none %}
+      options:
+{% for key, value in network[ 'ipam' ]['options'].items() %}
+        {{ key }}: {{ value | to_json }}
 {% endfor %}
 {% endif %}
 {% endif %}

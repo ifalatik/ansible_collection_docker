@@ -12,6 +12,7 @@
 - feat: support service keys `tmpfs` and `label_file` (string or list)
 - feat: support healthcheck `start_interval` and `disable`; `healthcheck.test` is now optional
 - fix: render all `ulimits` keys (e.g. `memlock`, `core`); previously every key except `nproc` and `nofile` was silently dropped
+- feat: support network keys `enable_ipv4` and `ipam.options` for compose-managed networks
 
 # v3.7.0
 

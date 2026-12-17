@@ -197,4 +197,14 @@
       ansible.builtin.assert:
         that:
           - (attributes_compose.content | b64decode | from_yaml).services == attributes_project.services
+          - (attributes_compose.content | b64decode | from_yaml).networks == attributes_project.networks
         fail_msg: "{{ attributes_compose.content | b64decode }}"
+    - name: Get info on compose-managed network attributes_net
+      community.docker.docker_network_info:
+        name: "attributes_attributes_net"
+      register: attributes_net
+    - name: Assert compose-managed network got its ipam options
+      ansible.builtin.assert:
+        that:
+          - attributes_net.network.IPAM.Options == attributes_project.networks.attributes_net.ipam.options
+          - attributes_net.network.EnableIPv4

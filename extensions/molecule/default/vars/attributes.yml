@@ -21,6 +21,8 @@ attributes_project:
       cgroup: "private"
       mac_address: "02:42:ac:11:00:99"
       pull_policy: "missing"
+      networks:
+        - "attributes_net"
       attach: false
       oom_score_adj: 100
       pids_limit: 200
@@ -84,3 +86,14 @@ attributes_project:
       cpus: 0.5
       cpu_shares: 512
       mem_reservation: "32m"
+  networks:
+    attributes_net:
+      driver: "bridge"
+      enable_ipv4: true
+      ipam:
+        driver: "default"
+        config:
+          - subnet: "172.30.0.0/24"
+        options:
+          foo: "bar"
+          baz: "0"
