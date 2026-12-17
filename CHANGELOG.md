@@ -17,6 +17,7 @@
 - feat: support service keys `annotations` (list or mapping) and `storage_opt`
 - tests: verify no longer masks module failures (`failed_when: result.changed` replaced the failure condition), fix two checks that pointed at non-existent project directories, make task names unique
 - fix: raise `requires_ansible` to `>=2.17.0`; the role uses the pip `break_system_packages` option added in ansible-core 2.17
+- chore: drop unused `ansible.posix` dependency (only the molecule tests need it); add `ansible.utils` to `collections/requirements.yml` for linting
 
 # v3.7.0
 

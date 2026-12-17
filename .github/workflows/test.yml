@@ -82,6 +82,10 @@ jobs:
         run: ansible-galaxy collection install ./ifalatik-docker-*.tar.gz --pre -p ~/.ansible/collections --force
         working-directory: ${{ env.source_directory }}
 
+      - name: Install collections needed only by the tests
+        run: ansible-galaxy collection install -r extensions/molecule/requirements.yml -p ~/.ansible/collections
+        working-directory: ${{ env.source_directory }}
+
       - name: Print the ansible version
         run: ansible --version
 
